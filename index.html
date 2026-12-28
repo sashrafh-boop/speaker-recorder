@@ -79,12 +79,13 @@ audio{width:100%;margin:8px 0}
 <section>
   <h2>पहली बार कैसे चलाएँ</h2>
   <ol>
-    <li>“रिकॉर्ड करें” दबाएँ। Chrome पूछेगा कि क्या शेयर करना है।</li>
-    <li><b>Entire screen</b> (पूरी स्क्रीन) चुनें और नीचे <b>Also share system audio</b> चालू करें। फिर <b>Share</b> दबाएँ।</li>
+    <li>“रिकॉर्ड करें” दबाएँ। ब्राउज़र पूछेगा कि क्या शेयर करना है।</li>
+    <li><b>Entire screen</b> में स्क्रीन की तस्वीर पर क्लिक करें।</li>
+    <li><b>सबसे ज़रूरी:</b> नीचे आवाज़ वाला बटन चालू करें। Edge में इसका नाम <b>Share with system audio</b> है, Chrome में <b>Also share system audio</b>। फिर <b>Share</b> दबाएँ।</li>
     <li>रुकने के लिए “रोकें और सेव करें” दबाएँ।</li>
   </ol>
   <p class="muted">इसके बाद जब तक यह पेज खुला है, दोबारा नहीं पूछेगा: एक क्लिक से शुरू, एक क्लिक से सेव। स्क्रीन की तस्वीर रिकॉर्ड नहीं होती, और आवाज़ आपके कंप्यूटर से बाहर नहीं जाती।</p>
-  <p class="muted">सिर्फ़ एक वेबसाइट की आवाज़ चाहिए? <b>Chrome Tab</b> में वह टैब चुनें और <b>Also share tab audio</b> चालू रखें। तब दूसरे ऐप और नोटिफ़िकेशन की आवाज़ नहीं आएगी।</p>
+  <p class="muted">सिर्फ़ एक वेबसाइट की आवाज़ चाहिए? <b>Chrome Tab</b> या <b>Microsoft Edge Tab</b> में वह टैब चुनें और नीचे आवाज़ वाला बटन चालू रखें। तब दूसरे ऐप और नोटिफ़िकेशन की आवाज़ नहीं आएगी।</p>
 </section>
 </main>
 
@@ -216,7 +217,7 @@ async function start(){
     total=quiet=0;$('time').textContent='00:00';
     tap.port.postMessage({start:true});recording=true;
   }catch(e){
-    say(e.message==='noaudio'?'आवाज़ शेयर नहीं हुई। दोबारा “रिकॉर्ड करें” दबाएँ और Share से पहले “Also share system audio” चालू करें। यह विकल्प न दिखे तो Chrome Tab चुनें।'
+    say(e.message==='noaudio'?'रिकॉर्डिंग शुरू नहीं हुई, क्योंकि आवाज़ वाला बटन बंद था। दोबारा “रिकॉर्ड करें” दबाएँ, और Share से पहले नीचे “Share with system audio” (Chrome में “Also share system audio”) चालू करें।'
       :e.name==='NotAllowedError'?'शेयर की अनुमति नहीं मिली। दोबारा “रिकॉर्ड करें” दबाएँ और Share चुनें।'
       :'रिकॉर्डिंग शुरू नहीं हुई ('+(e.name||'Error')+')। पेज दोबारा खोलकर कोशिश करें।');
   }
